@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Crontab Guru - Recreated Premium Editor</title>
+    
+    <!-- Meta tags for SEO -->
+    <meta name="description" content="The quick and simple editor for cron schedule expressions. Real-time translation, next execution countdowns, and field-by-field help guides.">
+    <meta name="keywords" content="crontab, cron generator, cron editor, cron expression, cron scheduler">
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+    
+    <!-- CSS Stylesheet -->
+    <link rel="stylesheet" href="style.css">
+    
+    <!-- Cron libraries via CDN (i18n version for multilingual support) -->
+    <script src="https://unpkg.com/cronstrue@2.50.0/dist/cronstrue-i18n.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/croner@10/dist/croner.umd.js"></script>
+</head>
+<body>
+    <div class="background-decor">
+        <div class="glow-orb orb-1"></div>
+        <div class="glow-orb orb-2"></div>
+    </div>
+
+    <main class="app-container">
+        <!-- Header -->
+        <header class="app-header">
+            <div class="logo-area">
+                <svg class="clock-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <polyline points="12 6 12 12 16 14"></polyline>
+                </svg>
+                <div class="logo-text">
+                    <h1>crontab <span>guru</span></h1>
+                    <p class="tagline" data-i18n="tagline">The quick and simple editor for cron schedule expressions</p>
+                </div>
+            </div>
+            
+            <div class="header-actions">
+                <!-- Language Switcher -->
+                <div class="lang-switcher">
+                    <button class="lang-btn active" data-lang="en">EN</button>
+                    <button class="lang-btn" data-lang="tr">TR</button>
+                </div>
+
+                <!-- Theme Toggle -->
+                <button id="theme-toggle" class="theme-toggle-btn" aria-label="Toggle dark/light mode">
+                    <!-- Moon icon for light mode (switch to dark) -->
+                    <svg class="theme-icon moon-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                    </svg>
+                    <!-- Sun icon for dark mode (switch to light) -->
+                    <svg class="theme-icon sun-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="5"></circle>
+                        <line x1="12" y1="1" x2="12" y2="3"></line>
+                        <line x1="12" y1="21" x2="12" y2="23"></line>
+                        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                        <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                        <line x1="1" y1="12" x2="3" y2="12"></line>
+                        <line x1="21" y1="12" x2="23" y2="12"></line>
+                        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                        <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                    </svg>
+                </button>
+            </div>
+        </header>
+
+        <!-- Cron Editor Card -->
+        <section class="editor-card glass-panel">
+            <!-- Text translation block -->
+            <div class="translation-wrapper">
+                <div id="translation-text" class="translation-content">
+                    "At 04:05."
+                </div>
+            </div>
+
+            <!-- Inputs and Labels Grid -->
+            <div class="cron-input-board" id="cron-board">
+                <div class="cron-field" data-field="minute">
+                    <input type="text" id="input-minute" class="cron-input" value="5" maxlength="20" autocomplete="off" aria-label="Minute">
+                    <span class="field-label" data-i18n="minute">minute</span>
+                </div>
+                <div class="cron-field" data-field="hour">
+                    <input type="text" id="input-hour" class="cron-input" value="4" maxlength="20" autocomplete="off" aria-label="Hour">
+                    <span class="field-label" data-i18n="hour">hour</span>
+                </div>
+                <div class="cron-field" data-field="day">
+                    <input type="text" id="input-day" class="cron-input" value="*" maxlength="20" autocomplete="off" aria-label="Day of month">
+                    <span class="field-label" data-i18n="day">day (month)</span>
+                </div>
+                <div class="cron-field" data-field="month">
+                    <input type="text" id="input-month" class="cron-input" value="*" maxlength="20" autocomplete="off" aria-label="Month">
+                    <span class="field-label" data-i18n="month">month</span>
+                </div>
+                <div class="cron-field" data-field="weekday">
+                    <input type="text" id="input-weekday" class="cron-input" value="*" maxlength="20" autocomplete="off" aria-label="Day of week">
+                    <span class="field-label" data-i18n="weekday">day (week)</span>
+                </div>
+            </div>
+
+            <!-- Button Toolbar -->
+            <div class="editor-toolbar">
+                <button id="btn-random" class="toolbar-btn" title="Generate a random cron expression">
+                    <svg class="btn-icon dice-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+                        <circle cx="8.5" cy="8.5" r="1.5"></circle>
+                        <circle cx="15.5" cy="15.5" r="1.5"></circle>
+                        <circle cx="15.5" cy="8.5" r="1.5"></circle>
+                        <circle cx="8.5" cy="15.5" r="1.5"></circle>
+                        <circle cx="12" cy="12" r="1.5"></circle>
+                    </svg>
+                    <span data-i18n="btnRandom">Random</span>
+                </button>
+                
+                <button id="btn-copy" class="toolbar-btn" title="Copy cron expression">
+                    <svg class="btn-icon copy-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                        <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                    </svg>
+                    <span data-i18n="btnCopy">Copy</span>
+                </button>
+                
+                <button id="btn-share" class="toolbar-btn" title="Copy shareable link">
+                    <svg class="btn-icon link-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path>
+                        <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path>
+                    </svg>
+                    <span data-i18n="btnShare">Copy Link</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- Help & Information Panel Grid -->
+        <section class="info-grid">
+            <!-- Interactive Help Card -->
+            <div class="info-card glass-panel dynamic-help-panel">
+                <div class="card-header">
+                    <h2 id="help-title">Minute Field Help</h2>
+                    <span class="active-indicator" id="help-indicator-badge">minute</span>
+                </div>
+                
+                <div class="card-body">
+                    <!-- Minute Help Content -->
+                    <div id="help-minute" class="help-section active">
+                        <div class="help-row">
+                            <span class="help-term" data-i18n="allowedValues">allowed values</span>
+                            <span class="help-desc highlight-tag">0-59</span>
+                        </div>
+                        <div class="help-divider"></div>
+                        <div class="help-row">
+                            <span class="help-term">*</span>
+                            <span class="help-desc" data-i18n="anyValueMinute">any value (every minute)</span>
+                        </div>
+                        <div class="help-row">
+                            <span class="help-term">,</span>
+                            <span class="help-desc" data-i18n="valListSep">value list separator (e.g. <code>1,5,10</code>)</span>
+                        </div>
+                        <div class="help-row">
+                            <span class="help-term">-</span>
+                            <span class="help-desc" data-i18n="valRange">range of values (e.g. <code>1-5</code>)</span>
+                        </div>
+                        <div class="help-row">
+                            <span class="help-term">/</span>
+                            <span class="help-desc" data-i18n="valStep">step values / increments (e.g. <code>*/10</code>)</span>
+                        </div>
+                    </div>
+
+                    <!-- Hour Help Content -->
+                    <div id="help-hour" class="help-section">
+                        <div class="help-row">
+                            <span class="help-term" data-i18n="allowedValues">allowed values</span>
+                            <span class="help-desc highlight-tag">0-23</span>
+                        </div>
+                        <div class="help-divider"></div>
+                        <div class="help-row">
+                            <span class="help-term">*</span>
+                            <span class="help-desc" data-i18n="anyValueHour">any value (every hour)</span>
+                        </div>
+                        <div class="help-row">
+                            <span class="help-term">,</span>
+                            <span class="help-desc" data-i18n="valListSepSimple">value list separator (e.g. <code>0,12</code>)</span>
+                        </div>
+                        <div class="help-row">
+                            <span class="help-term">-</span>
+                            <span class="help-desc" data-i18n="valRangeHour">range of values (e.g. <code>9-17</code>)</span>
+                        </div>
+                        <div class="help-row">
+                            <span class="help-term">/</span>
+                            <span class="help-desc" data-i18n="valStepHour">step values / increments (e.g. <code>*/3</code>)</span>
+                        </div>
+                    </div>
+
+                    <!-- Day of Month Help Content -->
+                    <div id="help-day" class="help-section">
+                        <div class="help-row">
+                            <span class="help-term" data-i18n="allowedValues">allowed values</span>
+                            <span class="help-desc highlight-tag">1-31</span>
+                        </div>
+                        <div class="help-divider"></div>
+                        <div class="help-row">
+                            <span class="help-term">*</span>
+                            <span class="help-desc" data-i18n="anyValueDay">any value (every day of the month)</span>
+                        </div>
+                        <div class="help-row">
+                            <span class="help-term">,</span>
+                            <span class="help-desc" data-i18n="valListSepDay">value list separator (e.g. <code>1,15,30</code>)</span>
+                        </div>
+                        <div class="help-row">
+                            <span class="help-term">-</span>
+                            <span class="help-desc" data-i18n="valRangeDay">range of values (e.g. <code>1-15</code>)</span>
+                        </div>
+                        <div class="help-row">
+                            <span class="help-term">/</span>
+                            <span class="help-desc" data-i18n="valStepDay">step values / increments (e.g. <code>*/2</code>)</span>
+                        </div>
+                    </div>
+
+                    <!-- Month Help Content -->
+                    <div id="help-month" class="help-section">
+                        <div class="help-row">
+                            <span class="help-term" data-i18n="allowedValues">allowed values</span>
+                            <span class="help-desc highlight-tag">1-12</span>
+                        </div>
+                        <div class="help-row">
+                            <span class="help-term" data-i18n="alternativeValues">alternative values</span>
+                            <span class="help-desc highlight-tag">JAN-DEC</span>
+                        </div>
+                        <div class="help-divider"></div>
+                        <div class="help-row">
+                            <span class="help-term">*</span>
+                            <span class="help-desc" data-i18n="anyValueMonth">any value (every month)</span>
+                        </div>
+                        <div class="help-row">
+                            <span class="help-term">,</span>
+                            <span class="help-desc" data-i18n="valListSepMonth">value list separator (e.g. <code>1,6,12</code>)</span>
+                        </div>
+                        <div class="help-row">
+                            <span class="help-term">-</span>
+                            <span class="help-desc" data-i18n="valRangeMonth">range of values (e.g. <code>6-8</code> or <code>JUN-AUG</code>)</span>
+                        </div>
+                        <div class="help-row">
+                            <span class="help-term">/</span>
+                            <span class="help-desc" data-i18n="valStepMonth">step values / increments (e.g. <code>*/4</code>)</span>
+                        </div>
+                    </div>
+
+                    <!-- Day of Week Help Content -->
+                    <div id="help-weekday" class="help-section">
+                        <div class="help-row">
+                            <span class="help-term" data-i18n="allowedValues">allowed values</span>
+                            <span class="help-desc highlight-tag">0-6 <span class="light-text">(Sunday = 0)</span></span>
+                        </div>
+                        <div class="help-row">
+                            <span class="help-term" data-i18n="alternativeValues">alternative values</span>
+                            <span class="help-desc highlight-tag">SUN-SAT</span>
+                        </div>
+                        <div class="help-row">
+                            <span class="help-term" data-i18n="nonStandardSun">non-standard Sunday</span>
+                            <span class="help-desc highlight-tag">7</span>
+                        </div>
+                        <div class="help-divider"></div>
+                        <div class="help-row">
+                            <span class="help-term">*</span>
+                            <span class="help-desc" data-i18n="anyValueWeekday">any value (every day of the week)</span>
+                        </div>
+                        <div class="help-row">
+                            <span class="help-term">,</span>
+                            <span class="help-desc" data-i18n="valListSepWeek">value list separator (e.g. <code>1,3,5</code>)</span>
+                        </div>
+                        <div class="help-row">
+                            <span class="help-term">-</span>
+                            <span class="help-desc" data-i18n="valRangeWeek">range of values (e.g. <code>1-5</code> or <code>MON-FRI</code>)</span>
+                        </div>
+                        <div class="help-row">
+                            <span class="help-term">/</span>
+                            <span class="help-desc" data-i18n="valStepWeek">step values / increments (e.g. <code>*/2</code>)</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Execution times and Macros Card -->
+            <div class="info-card glass-panel exec-macros-panel">
+                <div class="card-header">
+                    <h2 data-i18n="nextRuns">Next Execution Times</h2>
+                    <!-- Real-time countdown -->
+                    <span id="live-countdown" class="countdown-badge">next in --:--:--</span>
+                </div>
+                <div class="card-body">
+                    <ul class="execution-list" id="execution-times-list">
+                        <li data-i18n="calculating">Calculating upcoming runs...</li>
+                    </ul>
+                    
+                    <div class="help-divider"></div>
+                    
+                    <h3 data-i18n="commonMacros">Common Macros</h3>
+                    <div class="macros-grid">
+                        <button class="macro-btn" data-cron="0 0 1 1 *">@yearly <span data-i18n="yearlySpan">(annual)</span></button>
+                        <button class="macro-btn" data-cron="0 0 1 * *">@monthly <span data-i18n="monthlySpan">(monthly)</span></button>
+                        <button class="macro-btn" data-cron="0 0 * * 0">@weekly <span data-i18n="weeklySpan">(weekly)</span></button>
+                        <button class="macro-btn" data-cron="0 0 * * *">@daily <span data-i18n="dailySpan">(daily)</span></button>
+                        <button class="macro-btn" data-cron="0 * * * *">@hourly <span data-i18n="hourlySpan">(hourly)</span></button>
+                        <button class="macro-btn" data-cron="@reboot">@reboot <span data-i18n="rebootSpan">(non-standard)</span></button>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Premium Footer -->
+        <footer class="app-footer">
+            <p data-i18n="footerText">Made with &hearts; for developers. Recreated exactly from UI layouts.</p>
+        </footer>
+    </main>
+
+    <!-- JS Logic -->
+    <script src="script.js"></script>
+</body>
+</html>
